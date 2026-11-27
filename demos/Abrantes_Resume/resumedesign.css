@@ -1,0 +1,40 @@
+#Name{
+
+    color: aliceblue;
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    left: 175px;
+    top: 15px;
+}
+#Main{
+    height: 135px;
+}
+#Position{
+    color: aliceblue;
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    left: 175px;
+    top: 55px
+    
+}
+#Left{
+    position: absolute;
+    left: 0px;
+    width: 350px;
+    height: 600px;
+    background-color: rgb(208, 230, 246);
+    padding: 5%;
+    border-right-style: groove;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#Right{
+    padding: 5%;
+    position: absolute;
+    left: 425px;
+    height: 600px;
+    background-color: rgb(208, 230, 246);
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    background-color: rgb(28,97,148);
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/icon" href="book_favicon.png">
+    <link rel="stylesheet" href="tableDatabase.css">
+    <title>Registered Users</title>
+</head>
+<body onload="onLoad()">
+    <h1>Registered Users</h1>
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Sex</th>
+                <th>Birthday</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody id="data-table">
+        </tbody>
+    </table>
+    <br><br>
+    <button id="backButton" onclick="document.location='mainMenu.html'">Back«</button>
+    <script>
+        function onLoad(){
+            const main_data = localStorage.getItem("main_data");
+            const main_data_obj = JSON.parse(main_data);
+            const populateTable = function(obj){
+                const tableBody = document.getElementById("data-table");
+                tableBody.innerHTML="";
+                for(const key in obj){
+                    if (obj.hasOwnProperty(key)){
+                        const item = obj[key];
+                        const row = document.createElement("tr");
+                        const fnameCell = document.createElement("td");
+                        fnameCell.textContent=item.firstName;
+                        row.appendChild(fnameCell);
+                        const lnameCell = document.createElement("td");
+                        lnameCell.textContent=item.lastName;
+                        row.appendChild(lnameCell);
+                        const emailCell = document.createElement("td");
+                        emailCell.textContent = item.email;
+                        row.appendChild(emailCell);
+                        const phoneNumCell = document.createElement("td");
+                        phoneNumCell.textContent = item.phoneNum;
+                        row.appendChild(phoneNumCell);
+                        const sexCell = document.createElement("td");
+                        sexCell.textContent=item.sex;
+                        row.appendChild(sexCell);
+                        const bdayCell = document.createElement("td");
+                        bdayCell.textContent=item.bday;
+                        row.appendChild(bdayCell);
+                        const passwordCell = document.createElement("td");
+                        passwordCell.textContent=item.password;
+                        row.appendChild(passwordCell);
+                        tableBody.appendChild(row);
+                    }
+                }
+            }
+            populateTable(main_data_obj);
+            }
+
+    </script>
+</body>
+</html>

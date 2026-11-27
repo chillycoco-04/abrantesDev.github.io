@@ -1,0 +1,92 @@
+body{
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #E9EBEE;
+    background-image: url(background_image.jpeg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+#Header{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: #ee5454;
+    border-bottom: solid;
+    border-color: #c82c2c;
+    color: #f6db35;
+    padding: 10px;
+    margin-bottom: 25px;
+}
+img{
+    position: relative;
+    left: 10px;
+}
+h1{
+    position: relative;
+    left: 35px;
+}
+form{
+    width: 50%;
+    margin: auto;
+    margin-bottom: 25px;
+    text-align: center;
+    padding: 25px;
+    border-style: solid;
+    border-color: #2843c7;
+    background-color: #4c69f6;
+    color: #f6db35;
+    border-radius: 25px;
+}
+input[type="email"]{
+    width: 50%;
+}
+input[type="password"]{
+    width: 50%;
+}
+input[type="file"]::file-selector-button{
+    color: #f6db35;
+    width: 100px;
+    height: auto;
+    background-color: #ee5454;
+    border-radius: 5px;
+    border-style: solid;
+    border-color: #c82c2c;
+    padding: 5px;
+}
+input[type="file"]::file-selector-button:hover{
+    background-color: #ec8f8f;
+    border-color: #ee5454;
+}
+#logInBut{
+    color: #f6db35;
+    width: 25%;
+    height: auto;
+    background-color: #ee5454;
+    border-radius: 5px;
+    border-style: solid;
+    border-color: #c82c2c;
+    padding: 5px;
+}
+#logInBut:hover{
+    background-color: #ec8f8f;
+    border-color: #ee5454;
+}
+#signUpBut{
+    color: #f6db35;
+    width: 25%;
+    height: auto;
+    background-color: #ee5454;
+    border-radius: 5px;
+    border-style: solid;
+    border-color: #c82c2c;
+    padding: 5px;
+}
+#signUpBut:hover{
+    background-color: #ec8f8f;
+    border-color: #ee5454;
+}

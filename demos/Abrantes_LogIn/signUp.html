@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/icon" href="book_favicon.png">
+    <link rel="stylesheet" href="signUp.css">
+    <title>Sign Up</title>
+</head>
+<body>
+    <h1>Sign Up</h1>
+    <form action="/">
+        <label for="firstNameIn">First Name:</label>
+        <input type="text" id="firstNameIn">
+        <br>
+        <label for="lastNameIn">Last Name:</label>
+        <input type="text" id="lastNameIn">
+        <br>
+        <label for="emailIn">Email:</label>
+        <input type="email" id="emailIn" required>
+        <br>
+        <!--+63 if 0 is not available-->
+        <label for="phoneNumIn">Phone Number:</label>
+        <input type="number" id="phoneNumIn">
+        <br>
+        <label for="sexIn">Sex:</label>
+        <select name="sexInName" id="sexIn">
+            <option value=""></option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <br>
+        <label for="bdayIn">Birthday:</label>
+        <input type="date" id="bdayIn" name="bdayInName">
+        <br>
+        <label for="passwordIn">Password:</label>
+        <input type="password" id="passwordIn">
+        <br>
+        <input type="button" name="signUpName" id="signUp" value="Save" onclick="saveEvent()">
+        <br>
+        <input type="button" id="backButton" value="Back«" onclick="backButtonClick()">
+    </form>
+    <script>
+        //Back Button Event
+        function backButtonClick(){
+            window.location.href = "mainMenu.html";
+        }
+        //save Event
+        var main_data;
+        var main_data_obj = {};
+        function saveEvent(){
+            let firstNameVal = document.getElementById("firstNameIn").value;
+            let lastNameVal = document.getElementById("lastNameIn").value;
+            let emailVal = document.getElementById("emailIn").value;
+            let phoneNumVal = document.getElementById("phoneNumIn").value;
+            let sexVal = document.getElementById("sexIn").value;
+            let bdayVal = document.getElementById("bdayIn").value;
+            let passwordVal = document.getElementById("passwordIn").value;
+            const inputValid = function (firstName,lastName,email,phoneNum,sex,bday,password){
+                try{
+                    const fNameContNum = /\d/.test(firstName);
+                    const lNameContNume = /\d/.test(lastName);
+                    const emailContProper = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                    const passContProper = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{10,}$/.test(password);
+                    if (!firstName){
+                        throw new Error("First Name is Required");
+                    }
+                    else if(fNameContNum===true){
+                        throw new Error("First name doesn't contain any numbers!");
+                    }
+                    else if(!lastName){
+                        throw new Error("Last Name is Required");
+                    }
+                    else if(lNameContNume===true){
+                        throw new Error("Last name doesn't contain any numbers!");
+                    }
+                    else if(!email){
+                        throw new Error("Email is required!");
+                    }
+                    else if(emailContProper===false){
+                        throw new Error("Invalid Email format!");
+                    }
+                    else if((phoneNum > 9999999999)||(phoneNum<9000000000)){
+                        throw new Error("Invalid Phone Number!");
+                    }
+                    else if(!sex){
+                        throw new Error("Sex is Required! //lol");
+                    }
+                    else if(!bday){
+                        throw new Error("Birthday is Required!");
+                    }
+                    else if(passContProper===false){
+                        throw new Error("Password must contain at least contain 10 characters both letters and numbers!")
+                    }
+                    else{
+                        const signUpObj = {
+                        "firstName":firstNameVal,
+                        "lastName":lastNameVal,
+                        "email":emailVal,
+                        "phoneNum":phoneNumVal,
+                        "sex":sexVal,
+                        "bday":bdayVal,
+                        "password":passwordVal
+                        };
+                        const main_isFirstTime = localStorage.getItem("main_isFirstTime");
+                        const main_isFirstTime_bool = JSON.parse(main_isFirstTime)
+                        console.log(main_isFirstTime_bool);
+                        if (main_isFirstTime_bool === true){
+                            main_data_obj = {
+                                [emailVal]:signUpObj
+                            };
+                            const exporttoJSON = function (obj,filename){
+                            const jsonStr = JSON.stringify(obj,null,2);
+                            const blob = new Blob([jsonStr],{type:'application/json'});
+                            const link = document.createElement('a');
+                            link.href = URL.createObjectURL(blob);
+                            link.download = filename;
+                            link.click();
+                        }
+                        exporttoJSON(main_data_obj,"Tiny_Records_Local_Database.json");
+                        alert("User Saved!");
+                        window.location.href = "mainMenu.html";
+                        }
+                        else{
+                            main_data = localStorage.getItem("main_data");
+                            console.log(main_data);
+                            main_data_obj = JSON.parse(main_data);
+                            const checkEmailReuse = function (obj,key){
+                                try{
+                                    console.log(main_data_obj);
+                                    const isEmailReused = Object.keys(obj).includes(key);
+                                    if (isEmailReused == true){
+                                        throw new Error("Email Already Used!!");
+                                    }
+                                    else{
+                                        main_data_obj[emailVal] = signUpObj;
+                                        const exporttoJSON = function (obj,filename){
+                                        const jsonStr = JSON.stringify(obj,null,2);
+                                        const blob = new Blob([jsonStr],{type:'application/json'});
+                                        const link = document.createElement('a');
+                                        link.href = URL.createObjectURL(blob);
+                                        link.download = filename;
+                                        link.click();
+                                        }
+                                    exporttoJSON(main_data_obj,"Tiny_Records_Local_Database.json");
+                                    alert("User Saved!");
+                                    window.location.href = "mainMenu.html";
+                                } 
+                                } catch(error){
+                                    alert("Username already used please try another");
+                                    console.error("Error:",error.message);
+                                }
+                            };
+                            checkEmailReuse(main_data_obj,emailVal);
+                        }
+                    }
+                }
+                catch(error){
+                    alert(error.message);
+                }
+            }
+            inputValid(firstNameVal,lastNameVal,emailVal,phoneNumVal,sexVal,bdayVal,passwordVal);
+            
+            
+            // restate the instructions, correct sign in datatypes, log-in verification, table
+        }
+        //for setting BDAY min val range to current - 116 years
+        let currentDateForMin = new Date();
+        currentDateForMin.setFullYear(currentDateForMin.getFullYear()-116);
+        let minDate = currentDateForMin.toISOString().split('T')[0];
+        document.getElementById('bdayIn').setAttribute('min',minDate);
+        //for setting BDAY max val range to current - 1 year
+        let currentDateForMax = new Date();
+        currentDateForMax.setFullYear(currentDateForMax.getFullYear()-1);
+        let maxDate = currentDateForMax.toISOString().split('T')[0];
+        document.getElementById('bdayIn').setAttribute('max',maxDate)
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/icon" href="book_favicon.png">
+    <link rel="stylesheet" href="mainMenu.css">
+    <title>Tiny Records</title>
+</head>
+<body>
+    <div id="Header">
+        <img src="book_favicon.png" alt="book_favicon.png">
+        <H1>Tiny Records</H1>
+    </div>
+    
+    <form action="">
+        <label for="usernameIn">Username:</label>
+        <input type="email" id="usernameIn">
+        <br><br>
+        <label for="passwordIn">Password:</label>
+        <input type="password" id="passwordIn">
+        <br><br>
+        <input type="button" id="logInBut" value="LOG IN" onclick="logInClick()">
+        <br><br>
+        <input type="button" id="signUpBut" value="SIGN UP" onclick="signUpButClick()">
+        <br><br>
+        <label for="importData">IMPORT DATA:</label>
+        <input type="file" id="importData" accept=".json">
+        <br><br>
+        <p>Info: Before using the "LOG IN" or "SIGN UP" please press the "Choose File" in the "IMPORT DATA" and select <strong>Tiny_Records_Local_Database.json</strong> for those previous two to have a Database. <br> After Signing Up it is required that you press "Choose File" in the "IMPORT DATA" and select the recently saved file in order that the in-browser data will be updated. However if its your first time use you can just click "SIGN UP" immediately.<br>Note: This is because the browser (any browser) has limited functions when it comes to accessing local files (security reasons).</p>
+    </form>
+    <script>
+        //Log In Event
+        function logInClick(){
+            let usernameInVal = document.getElementById("usernameIn").value;
+            let passwordInVal = document.getElementById("passwordIn").value;
+            const importData2 = document.getElementById("importData").value;
+            try{
+                if (importData2 == ""){
+                    throw new Error ("There is no Database Present!");
+                }
+                else{
+                    var main_data = localStorage.getItem("main_data");
+                    var main_data_obj = JSON.parse(main_data);
+                    const checkEmail = function (obj,key){
+                        try{
+                            const matchEmail = Object.keys(obj).includes(key);
+                            if(matchEmail==true){
+                                const passwordCheckValObj = obj[key];
+                                const passwordCheckVal = passwordCheckValObj["password"];
+                                if(passwordCheckVal==passwordInVal){
+                                    window.location.href = "tableDatabase.html";
+                                }
+                                else{
+                                    throw new Error("Invalid Password!");
+                                }
+                            }
+                            else{
+                                throw new Error("Username Not Found!")
+                            }
+                        }
+                        catch(error){
+                            alert(error.message);
+                        }
+                    }
+                    checkEmail(main_data_obj,usernameInVal);
+                }
+            }
+            catch(error){
+                alert(error.message);
+            }
+        }
+        //Sign Up Event
+        function signUpButClick(){
+            const importData = document.getElementById("importData").value;
+            if (importData == ""){
+                var isFirstTime = true;
+             }
+             else{
+                 var isFirstTime = false;
+             }
+            localStorage.setItem('main_isFirstTime',isFirstTime);
+            window.location.href = "signUp.html";
+        }
+        //Import data Event
+        document.getElementById('importData').addEventListener('change',(event)=>{
+            const file = event.target.files[0];
+            if (file) {
+                if (file.type !== "application/json"){
+                    alert("Please upload a valid .json file.");
+                    event.target.value = "";
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(event){
+                    try{
+                        const data = JSON.parse(event.target.result);
+                       localStorage.setItem("main_data",JSON.stringify(data));
+                       alert("Database Selected")
+                    } catch (e){
+                        alert("The JSON file is invalid or improperly formatted");
+                        console.error("JSON parsing error:",e);
+                    }
+                };
+                reader.readAsText(file);
+            };
+        })
+
+    </script>
+</body>
+</html>

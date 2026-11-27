@@ -1,0 +1,112 @@
+body{
+    height: auto;
+    width: auto;
+    overflow: visible;
+    background-color: #fefae0;
+    background-image: url(mainMenuImages/images1.jpeg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+#mainName{
+    position: relative;
+    display: inline-block;
+    /* border-style: solid; */
+    left: 50%;
+    right: 10%;
+    margin-top: 2%;
+    width: auto;
+}
+#nametagImage{
+    width: 500px;
+    height: 250px;
+}
+#name{
+    position: absolute;
+    top: 30%;
+    bottom: 0%;
+    left: 30%;
+}
+#buttons{
+    position: relative;
+    left: 50%;
+    right: 10%;
+    width: 40%;
+    margin-top: 2%;
+    display: grid;
+}
+#who{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 25px;
+    background-color: #30373f;
+    color: #ff00fb;
+    font-size: 36px;
+    padding: 30px;
+}
+#who:hover{
+   border-width: 5px;
+   border-color: #30373f;
+}
+#what{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 25px;
+    background-color: #30373f;
+    color: #ffbd00;
+    font-size: 36px;
+    padding: 30px;
+}
+#what:hover{
+    border-width: 5px;
+    border-color: #30373f;
+ }
+#why{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 25px;
+    background-color: #30373f;
+    color: #00afff;
+    font-size: 36px;
+    padding: 30px;
+}
+#why:hover{
+    border-width: 5px;
+    border-color: #30373f;
+ }
+#slideshow{
+    position: absolute;
+    top: 2%;
+    left: 10%;
+    border-style: solid;
+    border-width: 10px;
+    border-color: #30373f;
+    overflow: hidden;
+    height: 720px;
+    width: 375px;
+}
+.contents{
+    height: 720px;
+    width: 375px;
+}
+@-webkit-keyframes slide_animation {
+    0% {right: 0px;}
+    25%{right: 375px;}
+    50%{right: 750px;}
+    75%{right: 1125px;}
+    100%{right: 1500px;}
+}
+#slide_images{
+    width: 1875px;
+    height: 720px;
+    margin: 0,0,0,-1500px;
+    position: relative;  
+    -webkit-animation-name: slide_animation;
+    -webkit-animation-duration: 40000ms;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-direction: alternate;
+}
+.image_container{
+    height: 720px;
+    width: 375px;
+    position: relative;
+    float: left;
+}

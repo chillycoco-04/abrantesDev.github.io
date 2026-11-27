@@ -1,0 +1,82 @@
+body{
+    background-color: #A7C957;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    color: #386641;
+}
+h1{
+    font-size: 48px;
+}
+#homeButton{
+    width: 100px;
+    height: 100px;
+    background-color:#386641; 
+    border-radius: 20px; 
+    border: solid;
+    color: #BC4749;
+}
+#homeButton:hover{
+    border-width: 5px;
+    background-color: yellow;
+}
+.menuSlider{
+    width: 100px;
+    position: sticky;
+    left: 1150px;
+    top: 0px;
+
+}
+#primary{
+    position: relative;
+    top: -100px;
+}
+.infos{
+    position: relative;
+    top: -100px;
+}
+.keyPoints{
+    border: solid;
+    border-spacing: 5px;
+    padding: 25px;
+    border-radius: 25px;
+    position: relative;
+    top: 25px;
+    bottom: 25px;
+    width: 1000px;
+    margin: auto;
+    text-align: center;
+    font-size: 24px;
+    background-color: #F2E8CF;
+    color: #BC4749;
+}
+.keyPoints th{
+    padding: 10px;
+    border: solid;
+    border-radius: 10px;
+}
+.keyPoints td{
+    padding: 10px;
+    border: solid;
+    border-radius: 10px;
+}
+#whatInfo{
+    width: 1000px;
+    margin: auto;
+    border: solid;
+    border-spacing: 5px;
+    padding: 25px;
+    border-radius: 25px;
+    font-size: 24px;
+    background-color: #F2E8CF;
+    color: #BC4749;
+}
+#whyInfo{
+    width: 1000px;
+    margin: auto;
+    border: solid;
+    border-spacing: 5px;
+    padding: 25px;
+    border-radius: 25px;
+    font-size: 24px;
+    background-color: #F2E8CF;
+    color: #BC4749;
+}
